@@ -13,14 +13,14 @@ if (googleServicesFile.exists()) {
 
 android {
     namespace 'com.gma.solarself'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.gma.solarself"
         minSdk 26
-        targetSdk 35
-        versionCode 5
-        versionName "0.8.4"
+        targetSdk 36
+        versionCode 8
+        versionName "0.9.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

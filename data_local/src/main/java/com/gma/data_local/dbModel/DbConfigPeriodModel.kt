@@ -1,8 +1,7 @@
-package com.gma.data_local.DbModel
+package com.gma.data_local.dbModel
 
 import io.realm.kotlin.types.RealmObject
 import io.realm.kotlin.types.annotations.PrimaryKey
-import java.util.Date
 
 class DbConfigPeriodModel : RealmObject {
     @PrimaryKey

@@ -11,8 +11,8 @@ fun getInitialDate(): Date {
     calendar.set(2025, Calendar.JULY, 1)
     return calendar.time
 }
-fun getFinalDate(): Date {
-    calendar.set(2025, Calendar.JULY, 20)
+fun getFinalDate(year: Int = 2025, month: Int = Calendar.JULY): Date {
+    calendar.set(year, month, 20)
     return calendar.time
 }
 
@@ -22,7 +22,9 @@ val periodConfiguredAutoUpdated = ConfigDatePeriodModel(
     autoUpdatePeriod = true
 )
 
-val periodConfigured = periodConfiguredAutoUpdated.copy(
+val largePeriodConfiguredNoUpdated = ConfigDatePeriodModel(
+    startDate = getInitialDate(),
+    endDate = getFinalDate(month = Calendar.SEPTEMBER),
     autoUpdatePeriod = false
 )
 

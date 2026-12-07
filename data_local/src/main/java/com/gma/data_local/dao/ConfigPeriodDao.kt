@@ -1,6 +1,6 @@
 package com.gma.data_local.dao
 
-import com.gma.data_local.DbModel.DbConfigPeriodModel
+import com.gma.data_local.dbModel.DbConfigPeriodModel
 import com.gma.data_local.model.PeriodModel
 
 interface ConfigPeriodDao {

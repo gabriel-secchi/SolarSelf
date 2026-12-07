@@ -6,6 +6,7 @@ import com.gma.infrastructure.useCase.StationMonthUseCase
 import com.gma.solarself.customExceptions.NoPeriodConfigured
 import com.gma.solarself.implementation.PeriodChargeViewModelImpl
 import com.gma.solarself.objects.getYearAndMonth
+import com.gma.solarself.objects.largePeriodConfiguredNoUpdated
 import com.gma.solarself.objects.periodConfiguredAutoUpdated
 import com.gma.solarself.objects.selectedStationId
 import com.gma.solarself.objects.stationMonthDataList
@@ -86,6 +87,25 @@ class PeriodChargeViewModelTest {
     }
 
     @Test
+    fun `validate and get date period no period configured message`() = runTest(testDispatcher) {
+        // Config
+        coEvery { configDatePeriodUseCaseMock.getConfig() } throws NoPeriodConfigured()
+
+        // Run
+        try {
+            viewModel.fetchPeriodSummary(selectedStationId)
+            advanceUntilIdle()
+        }
+        catch (ex: NoPeriodConfigured) {
+            // Assert
+            assertEquals(false, viewModel.loading.getOrAwaitValue())
+            assertEquals(true, viewModel.noPeriodConfigured.getOrAwaitValue())
+            assertNull(viewModel.periodCharge.getOrAwaitValue())
+            assertEquals(true, ex.message.isNotEmpty())
+        }
+    }
+
+    @Test
     fun `validate and get date period error on save`() = runTest(testDispatcher) {
         // Config
         coEvery { configDatePeriodUseCaseMock.getConfig() } returns periodConfiguredAutoUpdated
@@ -142,6 +162,30 @@ class PeriodChargeViewModelTest {
         assertEquals(false, viewModel.loading.getOrAwaitValue())
         assertEquals(false, viewModel.noPeriodConfigured.getOrAwaitValue())
         assertEquals(periodConfiguredAutoUpdated, viewModel.referencePeriod.getOrAwaitValue())
+        assertNotNull(viewModel.periodCharge.getOrAwaitValue())
+        assertEquals(stationPeriodData, viewModel.periodCharge.getOrAwaitValue())
+    }
+
+    @Test
+    fun `validate and get date period large period summary`() = runTest(testDispatcher) {
+        // Config
+        coEvery { configDatePeriodUseCaseMock.getConfig() } returns largePeriodConfiguredNoUpdated
+        coEvery { configDatePeriodUseCaseMock.saveConfig(largePeriodConfiguredNoUpdated) } returns true
+        coEvery {
+            stationMonthUseCaseMock.getData(
+                stationId = selectedStationId,
+                yearAndMonth = getYearAndMonth(largePeriodConfiguredNoUpdated.startDate)
+            )
+        } returns stationMonthDataList
+
+        // Run
+        viewModel.fetchPeriodSummary(selectedStationId)
+        advanceUntilIdle()
+
+        // Assert
+        assertEquals(false, viewModel.loading.getOrAwaitValue())
+        assertEquals(false, viewModel.noPeriodConfigured.getOrAwaitValue())
+        assertEquals(largePeriodConfiguredNoUpdated, viewModel.referencePeriod.getOrAwaitValue())
         assertNotNull(viewModel.periodCharge.getOrAwaitValue())
         assertEquals(stationPeriodData, viewModel.periodCharge.getOrAwaitValue())
     }

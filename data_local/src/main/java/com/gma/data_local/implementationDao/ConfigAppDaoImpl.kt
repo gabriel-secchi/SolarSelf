@@ -1,6 +1,6 @@
 package com.gma.data_local.implementationDao
 
-import com.gma.data_local.DbModel.DbConfigModel
+import com.gma.data_local.dbModel.DbConfigModel
 import com.gma.data_local.dao.ConfigAppDao
 import io.realm.kotlin.Realm
 
