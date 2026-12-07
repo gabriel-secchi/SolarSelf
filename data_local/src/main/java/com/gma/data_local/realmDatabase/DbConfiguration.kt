@@ -1,8 +1,8 @@
 package com.gma.data_local.realmDatabase
 
-import com.gma.data_local.DbModel.DbConfigApiModel
-import com.gma.data_local.DbModel.DbConfigModel
-import com.gma.data_local.DbModel.DbConfigPeriodModel
+import com.gma.data_local.dbModel.DbConfigApiModel
+import com.gma.data_local.dbModel.DbConfigModel
+import com.gma.data_local.dbModel.DbConfigPeriodModel
 import io.realm.kotlin.Realm
 import io.realm.kotlin.RealmConfiguration
 

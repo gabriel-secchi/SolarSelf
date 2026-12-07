@@ -1,6 +1,6 @@
 package com.gma.data_local.implementationDao
 
-import com.gma.data_local.DbModel.DbConfigPeriodModel
+import com.gma.data_local.dbModel.DbConfigPeriodModel
 import com.gma.data_local.dao.ConfigPeriodDao
 import com.gma.data_local.model.PeriodModel
 import com.gma.data_local.realmDatabase.KEY_CONFIG_PERIOD
