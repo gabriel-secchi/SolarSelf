@@ -9,4 +9,8 @@
     <string name="kilowatt_hour">kWh</string>
     <string name="watt">W</string>
     <string name="dot">.</string>
+    <string name="widget_no_update_yet">--:--</string>
+    <string name="widget_last_update_error">%1$s (erro)</string>
+    <string name="widget_notification_channel">Atualização do widget</string>
+    <string name="widget_updating_title">Atualizando geração solar…</string>
 </resources>

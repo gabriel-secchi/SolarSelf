@@ -1,35 +1,17 @@
 package com.gma.solarself.application
 
 import android.content.Context
-import androidx.work.Constraints
-import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.NetworkType
-import androidx.work.PeriodicWorkRequestBuilder
-import androidx.work.WorkManager
-import com.gma.widget.WidgetUpdateWorker
-import java.util.concurrent.TimeUnit
+import com.gma.widget.WidgetRefreshScheduler
 
+/**
+ * Mantido como ponto de entrada chamado pelo SolarSelfApplication; o
+ * agendamento em si (periódico de 1 hora, só com rede) fica no módulo widget.
+ */
 open class WidgetWorkers(
     val context: Context
 ) {
 
     open fun scheduleWidgetWorker() {
-        val workRequest = PeriodicWorkRequestBuilder<WidgetUpdateWorker>(
-            5L, TimeUnit.MINUTES
-        ).setConstraints(
-            Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.NOT_REQUIRED)
-                .build()
-        ).build()
-
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
-            WORK_NAME,
-            ExistingPeriodicWorkPolicy.KEEP,
-            workRequest
-        )
-    }
-
-    private companion object {
-        private const val WORK_NAME = "update_widget_work"
+        WidgetRefreshScheduler.schedulePeriodic(context)
     }
 }
