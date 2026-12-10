@@ -19,3 +19,10 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# AAChartCore serializes its option objects with Gson and derives JavaScript
+# option names from their simple class names.
+-keepnames class com.github.aachartmodel.aainfographics.**
+-keepclassmembers class com.github.aachartmodel.aainfographics.** {
+    !static !transient <fields>;
+}

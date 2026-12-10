@@ -15,6 +15,10 @@ Atualmente está disponível os seguintes dados
 Acessar app na loja aqui 👉🏼 **[Solar Self](https://play.google.com/store/apps/details?id=com.gma.solarself&pcampaignid=web_share)**.
 <br><br>
 
+### Compilação release e otimização DEX
+A release usa R8 para reduzir, otimizar e ofuscar o código, além de reduzir recursos. Gere o bundle com `.\gradlew.bat :app:bundleRelease`; o arquivo fica em `app\build\outputs\bundle\release\app-release.aab`. Guarde o `app\build\outputs\mapping\release\mapping.txt` correspondente a cada versão para interpretar falhas. O bundle também inclui o mapeamento e os metadados `r8.json`.
+Para medir o bundle, use o [Android CLI](https://developer.android.com/tools/agents/android-cli) com `android analyze app\build\outputs\bundle\release\app-release.aab`. Confira as métricas do bundle enviado no App bundle explorer do Play Console. Antes de publicar, teste a atualização a partir da versão anterior, incluindo dados Realm, conexão com a API, gráficos e tarefas agendadas do widget.
+
 ### Como Usar 👉🏼📱
 Este app utiliza a API de monitoramento do Solis Cloud.
 Então, para utilizar o App você precisa de 3 informações de acesso à API da Solis Cloud que são:
